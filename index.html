@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portafolio Práctica Profesional III – Fase 4 | Jhoimar A. Muñoz Lezcano</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1f2d;
+    --teal: #1a7a6e;
+    --teal-light: #22a896;
+    --gold: #c9a84c;
+    --gold-light: #e8c96b;
+    --slate: #2c3e50;
+    --mist: #e8f4f2;
+    --white: #f8faf9;
+    --text: #1a2633;
+    --text-muted: #5a6a75;
+    --border: #d0e0db;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─────────────────────────────────────────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(13,31,45,0.97);
+    backdrop-filter: blur(8px);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    border-bottom: 2px solid var(--teal);
+  }
+
+  .nav-brand {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--teal-light);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* ─── HERO ─────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -20%; left: -10%;
+    width: 60%; height: 80%;
+    background: radial-gradient(ellipse at center, rgba(26,122,110,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -10%; right: -5%;
+    width: 50%; height: 60%;
+    background: radial-gradient(ellipse at center, rgba(201,168,76,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(26,122,110,0.2);
+    border: 1px solid var(--teal);
+    color: var(--teal-light);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    padding: 0.4rem 1.2rem;
+    border-radius: 2px;
+    margin-bottom: 2.5rem;
+    text-transform: uppercase;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: clamp(2rem, 5vw, 3.8rem);
+    color: var(--white);
+    line-height: 1.15;
+    max-width: 780px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease 0.15s both;
+  }
+
+  .hero-title span {
+    color: var(--gold-light);
+    font-style: italic;
+  }
+
+  .hero-subtitle {
+    font-size: 1.05rem;
+    color: rgba(232,244,242,0.65);
+    max-width: 560px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+    animation: fadeUp 0.8s ease 0.3s both;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.8s ease 0.45s both;
+  }
+
+  .hero-meta-item {
+    text-align: center;
+  }
+
+  .hero-meta-item .label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--teal-light);
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .hero-meta-item .value {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.85);
+    font-weight: 500;
+  }
+
+  .hero-divider {
+    width: 1px; height: 40px;
+    background: rgba(26,122,110,0.4);
+    align-self: center;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.3);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    animation: pulse 2s ease infinite;
+  }
+
+  /* ─── SECTION BASE ─────────────────────────────────── */
+  section {
+    padding: 5rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .section-title span { color: var(--teal); font-style: italic; }
+
+  .section-lead {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 640px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .divider {
+    width: 52px; height: 3px;
+    background: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  /* ─── RESUMEN / STATS ──────────────────────────────── */
+  .stats-band {
+    background: var(--navy);
+    padding: 4rem 2rem;
+  }
+
+  .stats-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0;
+  }
+
+  .stat-item {
+    padding: 2rem 2.5rem;
+    border-right: 1px solid rgba(26,122,110,0.25);
+    text-align: center;
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-number {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 2.8rem;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-size: 0.82rem;
+    color: rgba(232,244,242,0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+  }
+
+  /* ─── CARDS ────────────────────────────────────────── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(13,31,45,0.1);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: var(--teal);
+  }
+
+  .card-number {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--teal-light);
+    margin-bottom: 0.8rem;
+    text-transform: uppercase;
+  }
+
+  .card-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1.1rem;
+    color: var(--navy);
+    margin-bottom: 0.8rem;
+  }
+
+  .card-text {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  .card-tag {
+    display: inline-block;
+    margin-top: 1rem;
+    background: var(--mist);
+    color: var(--teal);
+    font-size: 0.73rem;
+    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── PHASES TIMELINE ──────────────────────────────── */
+  .timeline {
+    position: relative;
+    margin-top: 2.5rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 28px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--teal), var(--gold));
+  }
+
+  .tl-item {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    position: relative;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .tl-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .tl-dot {
+    width: 58px;
+    height: 58px;
+    min-width: 58px;
+    border-radius: 50%;
+    background: var(--navy);
+    border: 3px solid var(--teal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--teal-light);
+    font-weight: 700;
+    z-index: 1;
+  }
+
+  .tl-content {
+    flex: 1;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem 2rem;
+  }
+
+  .tl-phase {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .tl-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1.1rem;
+    color: var(--navy);
+    margin-bottom: 0.6rem;
+  }
+
+  .tl-text {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+  }
+
+  .tl-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tl-tag {
+    background: var(--mist);
+    color: var(--teal);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+  }
+
+  .tl-duration {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ─── CRONOGRAMA ───────────────────────────────────── */
+  .crono-wrap {
+    overflow-x: auto;
+    margin-top: 2.5rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    min-width: 800px;
+  }
+
+  thead {
+    background: var(--navy);
+    color: rgba(255,255,255,0.85);
+  }
+
+  thead th {
+    padding: 0.85rem 0.7rem;
+    font-weight: 500;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+
+  thead th:first-child { text-align: left; padding-left: 1.2rem; min-width: 220px; }
+
+  tbody tr:nth-child(even) { background: var(--mist); }
+  tbody tr:hover { background: rgba(26,122,110,0.06); }
+
+  tbody td {
+    padding: 0.7rem 0.5rem;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+    color: var(--text-muted);
+  }
+
+  tbody td:first-child {
+    text-align: left;
+    padding-left: 1.2rem;
+    color: var(--text);
+    font-weight: 500;
+    font-size: 0.83rem;
+  }
+
+  .cell-active {
+    background: var(--teal) !important;
+    border-radius: 2px;
+  }
+
+  .phase-header td {
+    background: var(--slate) !important;
+    color: var(--gold-light) !important;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 0.6rem 1.2rem;
+  }
+
+  /* ─── INDICADORES ──────────────────────────────────── */
+  .indicator-table-wrap {
+    overflow-x: auto;
+    margin-top: 2rem;
+  }
+
+  .indicator-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    min-width: 700px;
+  }
+
+  .indicator-table thead th {
+    background: var(--teal);
+    color: #fff;
+    padding: 1rem 1.2rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+  }
+
+  .indicator-table tbody tr { border-bottom: 1px solid var(--border); }
+  .indicator-table tbody tr:hover { background: var(--mist); }
+
+  .indicator-table td {
+    padding: 1rem 1.2rem;
+    color: var(--text);
+    vertical-align: middle;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 0.25rem 0.65rem;
+    border-radius: 12px;
+    font-size: 0.73rem;
+    font-weight: 600;
+  }
+
+  .badge-red { background: #fde8e8; color: #c0392b; }
+  .badge-amber { background: #fff3cd; color: #856404; }
+  .badge-green { background: #d4edda; color: #155724; }
+
+  /* ─── ASPECTOS ─────────────────────────────────────── */
+  .aspects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .aspect-col h3 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1.15rem;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid;
+  }
+
+  .aspect-col.positive h3 { color: var(--teal); border-color: var(--teal-light); }
+  .aspect-col.negative h3 { color: #c0392b; border-color: #e74c3c; }
+
+  .aspect-item {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+    padding: 1rem 1.2rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+
+  .aspect-icon {
+    font-size: 1.3rem;
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .aspect-text {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .aspect-text strong {
+    display: block;
+    color: var(--text);
+    font-size: 0.9rem;
+    margin-bottom: 0.2rem;
+  }
+
+  /* ─── PHOTO GRID ───────────────────────────────────── */
+  .photo-section { background: var(--mist); padding: 5rem 2rem; }
+
+  .photo-grid {
+    max-width: 1100px;
+    margin: 2rem auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .photo-card {
+    background: var(--navy);
+    border-radius: 4px;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    text-align: center;
+    border: 1px solid rgba(26,122,110,0.3);
+  }
+
+  .photo-card-icon {
+    font-size: 2.8rem;
+    margin-bottom: 0.8rem;
+    opacity: 0.8;
+  }
+
+  .photo-card-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal-light);
+    margin-bottom: 0.4rem;
+  }
+
+  .photo-card-desc {
+    font-size: 0.82rem;
+    color: rgba(232,244,242,0.6);
+  }
+
+  .photo-notice {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  /* ─── CONCLUSIONES ─────────────────────────────────── */
+  .conclusion-band {
+    background: var(--navy);
+    padding: 5rem 2rem;
+  }
+
+  .conclusion-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .conclusion-inner .section-label { color: var(--teal-light); }
+
+  .conclusion-inner .section-title {
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+
+  .conclusion-text {
+    font-size: 1.05rem;
+    color: rgba(232,244,242,0.75);
+    font-weight: 300;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+  }
+
+  .cost-highlight {
+    display: inline-flex;
+    align-items: center;
+    gap: 3rem;
+    background: rgba(26,122,110,0.15);
+    border: 1px solid var(--teal);
+    border-radius: 4px;
+    padding: 1.5rem 3rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .cost-item { text-align: center; }
+
+  .cost-amount {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1.8rem;
+    color: var(--gold-light);
+    display: block;
+  }
+
+  .cost-desc {
+    font-size: 0.78rem;
+    color: rgba(232,244,242,0.6);
+    letter-spacing: 0.04em;
+  }
+
+  .cost-vs {
+    font-family: 'Space Mono', monospace;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* ─── REFERENCIAS ──────────────────────────────────── */
+  .ref-list {
+    list-style: none;
+    margin-top: 2rem;
+  }
+
+  .ref-list li {
+    padding: 1rem 1.2rem 1rem 1.5rem;
+    margin-bottom: 0.8rem;
+    border-left: 3px solid var(--gold);
+    background: #fff;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    border-radius: 0 4px 4px 0;
+  }
+
+  /* ─── FOOTER ───────────────────────────────────────── */
+  footer {
+    background: var(--navy);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    border-top: 2px solid var(--teal);
+  }
+
+  footer p {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    color: rgba(232,244,242,0.4);
+    letter-spacing: 0.1em;
+    line-height: 1.9;
+  }
+
+  /* ─── ANIMATIONS ───────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.3; transform: translateX(-50%) translateY(0); }
+    50%       { opacity: 0.8; transform: translateX(-50%) translateY(-5px); }
+  }
+
+  .fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 700px) {
+    .aspects-grid { grid-template-columns: 1fr; }
+    .photo-grid   { grid-template-columns: 1fr 1fr; }
+    .nav-links    { display: none; }
+    .hero-meta    { gap: 1.5rem; }
+    .hero-divider { display: none; }
+    .stats-inner  { grid-template-columns: 1fr 1fr; }
+    .stat-item    { border-right: none; border-bottom: 1px solid rgba(26,122,110,0.25); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">Portafolio · Práctica Profesional III</span>
+  <ul class="nav-links">
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#actividades">Actividades</a></li>
+    <li><a href="#cronograma">Cronograma</a></li>
+    <li><a href="#indicadores">Indicadores</a></li>
+
+    <li><a href="#conclusiones">Conclusiones</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="inicio">
+  <span class="hero-badge">Fase 4 · Portafolio Profesional</span>
+  <h1 class="hero-title">Proyecto Piloto de Mejora en<br><span>Gestión de Privacidad</span></h1>
+  <p class="hero-subtitle">
+    Área de Admisiones · ESE Hospital Francisco Luis Valderrama · Turbo, Antioquia
+  </p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <span class="label">Estudiante</span>
+      <span class="value">Jhoimar A. Muñoz Lezcano</span>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-meta-item">
+      <span class="label">Tutora</span>
+      <span class="value">Diana Y. Moreno Mosquera</span>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-meta-item">
+      <span class="label">Curso</span>
+      <span class="value">Práctica Profesional III · 151028</span>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-meta-item">
+      <span class="label">Periodo</span>
+      <span class="value">Marzo – Abril 2026</span>
+    </div>
+  </div>
+  <div class="scroll-hint">↓ desplazar</div>
+</header>
+
+<!-- STATS -->
+<div class="stats-band">
+  <div class="stats-inner">
+    <div class="stat-item fade-in-up">
+      <div class="stat-number">34%</div>
+      <div class="stat-label">Usuarios sin aviso de privacidad</div>
+    </div>
+    <div class="stat-item fade-in-up">
+      <div class="stat-number">38%</div>
+      <div class="stat-label">Sin autorización datos sensibles</div>
+    </div>
+    <div class="stat-item fade-in-up">
+      <div class="stat-number">2σ</div>
+      <div class="stat-label">Nivel sigma inicial del proceso</div>
+    </div>
+    <div class="stat-item fade-in-up">
+      <div class="stat-number">$35.5M</div>
+      <div class="stat-label">Inversión total del piloto (COP)</div>
+    </div>
+    <div class="stat-item fade-in-up">
+      <div class="stat-number">12</div>
+      <div class="stat-label">Meses de ejecución</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROCESO APLICADO -->
+<section id="proceso">
+  <p class="section-label">01 · Proceso aplicado</p>
+  <h2 class="section-title">Marco metodológico:<br><span>PHVA + DMAIC</span></h2>
+  <div class="divider"></div>
+  <p class="section-lead">
+    El diagnóstico Six Sigma aplicado sobre 50 usuarios activos del Sistema de Información en Salud (SIS) reveló incumplimientos críticos en materia de protección de datos personales, configurando infracciones directas a la Ley 1581 de 2012.
+  </p>
+
+  <div class="cards-grid fade-in-up">
+    <div class="card">
+      <div class="card-number">Diagnóstico</div>
+      <h3 class="card-title">Análisis Six Sigma DMAIC</h3>
+      <p class="card-text">
+        Medición de defectos en base de datos de 50 usuarios activos del SIS. El 34% (17/50) fue admitido sin aviso de privacidad y el 38% (19/50) carece de autorización registrada para datos sensibles. DPMO calculados: 340.000 y 380.000 respectivamente — nivel 2 sigma.
+      </p>
+      <span class="card-tag">Fase Measure · Analyze</span>
+    </div>
+    <div class="card">
+      <div class="card-number">Marco normativo</div>
+      <h3 class="card-title">Ley 1581/2012 · Decreto 1377/2013</h3>
+      <p class="card-text">
+        Los artículos 5 y 6 de la Ley 1581 establecen que los datos de salud (datos sensibles) solo pueden tratarse con autorización explícita y previa del titular. La ausencia de esta autorización configura un tratamiento prohibido con exposición a sanciones de la SIC hasta $2.500 millones COP.
+      </p>
+      <span class="card-tag">Marco regulatorio</span>
+    </div>
+    <div class="card">
+      <div class="card-number">Metodología</div>
+      <h3 class="card-title">Ciclo PHVA como marco de ejecución</h3>
+      <p class="card-text">
+        El Ciclo Planear-Hacer-Verificar-Actuar articula las 4 fases del proyecto: diseño estructural del proceso, implementación del nuevo flujo digital en la HCE, medición de brechas residuales, y estandarización en protocolo institucional replicable.
+      </p>
+      <span class="card-tag">Calidad continua</span>
+    </div>
+    <div class="card">
+      <div class="card-number">Alcance</div>
+      <h3 class="card-title">Área de admisiones como piloto</h3>
+      <p class="card-text">
+        El área fue seleccionada porque (1) origina los incumplimientos de mayor riesgo normativo, (2) es el punto de entrada al SIS con efecto multiplicador, y (3) sus procesos son acotados y estandarizables: permite un experimento controlado y replicable.
+      </p>
+      <span class="card-tag">Área piloto</span>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVIDADES -->
+<section id="actividades" style="background: var(--mist); max-width:100%; padding: 5rem 2rem;">
+<div style="max-width:1100px; margin: 0 auto;">
+  <p class="section-label">02 · Actividades realizadas</p>
+  <h2 class="section-title">Fases del <span>proyecto piloto</span></h2>
+  <div class="divider"></div>
+  <p class="section-lead">El proyecto se estructura en cuatro fases articuladas bajo el Ciclo PHVA, con un horizonte de ejecución de doce meses.</p>
+
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-dot">F·1</div>
+      <div class="tl-content">
+        <div class="tl-phase">Fase 1 · Planear</div>
+        <h3 class="tl-title">Diagnóstico y Diseño</h3>
+        <p class="tl-text">Mapeo del proceso actual de admisiones mediante entrevistas al personal, observación directa y elaboración del diagrama AS-IS con identificación de brechas normativas. Rediseño del proceso TO-BE con integración de checkpoints obligatorios en la HCE, validación jurídica de formularios digitales y configuración técnica con el proveedor. Diseño del programa de capacitación en Ley 1581 para todo el personal.</p>
+        <div class="tl-tags">
+          <span class="tl-tag">Mapeo AS-IS</span>
+          <span class="tl-tag">Rediseño TO-BE</span>
+          <span class="tl-tag">Config. HCE</span>
+          <span class="tl-tag">Diseño capacitación</span>
+          <span class="tl-tag">Validación jurídica</span>
+        </div>
+        <div class="tl-duration">⏱ Meses 1–3 · Semanas 1–12 · Responsable: Coord. Calidad + TI + Área Jurídica + RRHH</div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot">F·2</div>
+      <div class="tl-content">
+        <div class="tl-phase">Fase 2 · Hacer</div>
+        <h3 class="tl-title">Implementación</h3>
+        <p class="tl-text">Capacitación presencial (4 horas por grupo) y módulo e-learning para el 100% del personal de admisiones, con evaluaciones pre/post y actas de compromiso. Puesta en marcha del proceso rediseñado con acompañamiento in situ durante las primeras dos semanas, mesa de ayuda habilitada y reuniones semanales de seguimiento. Inicio de auditoría concurrente para detección temprana de incumplimientos.</p>
+        <div class="tl-tags">
+          <span class="tl-tag">Capacitación 100%</span>
+          <span class="tl-tag">Lanzamiento proceso</span>
+          <span class="tl-tag">Auditoría concurrente</span>
+          <span class="tl-tag">Mesa de ayuda</span>
+        </div>
+        <div class="tl-duration">⏱ Meses 4–6 · Semanas 13–24 · Responsable: Coord. Admisiones + RRHH + Auditor Clínico</div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot">F·3</div>
+      <div class="tl-content">
+        <div class="tl-phase">Fase 3 · Verificar</div>
+        <h3 class="tl-title">Medición y Ajuste</h3>
+        <p class="tl-text">Análisis de incumplimientos residuales detectados en auditorías concurrentes, identificación de causas raíz mediante sesiones de retroalimentación con el equipo. Implementación de ajustes técnicos al sistema y refuerzo de capacitación donde aplique. Reporte mensual de indicadores DPMO y niveles sigma para seguimiento gerencial.</p>
+        <div class="tl-tags">
+          <span class="tl-tag">Análisis causas raíz</span>
+          <span class="tl-tag">Ajustes técnicos</span>
+          <span class="tl-tag">Refuerzo capacitación</span>
+          <span class="tl-tag">Reporte indicadores</span>
+        </div>
+        <div class="tl-duration">⏱ Meses 7–9 · Semanas 28–36 · Responsable: Coord. Calidad + Auditor Clínico + TI</div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot">F·4</div>
+      <div class="tl-content">
+        <div class="tl-phase">Fase 4 · Actuar</div>
+        <h3 class="tl-title">Estandarización y Cierre</h3>
+        <p class="tl-text">Elaboración del protocolo institucional formal con flujograma definitivo, formularios digitales validados, criterios de auditoría e indicadores de seguimiento, aprobado por el Comité de Calidad. Informe final del piloto con análisis comparativo línea base vs. resultados, costo-beneficio, lecciones aprendidas y plan de replicación para otras áreas. Presentación ejecutiva a gerencia.</p>
+        <div class="tl-tags">
+          <span class="tl-tag">Protocolo institucional</span>
+          <span class="tl-tag">Informe final</span>
+          <span class="tl-tag">Plan de replicación</span>
+          <span class="tl-tag">Presentación gerencia</span>
+        </div>
+        <div class="tl-duration">⏱ Meses 10–12 · Semanas 37–48 · Responsable: Coord. Calidad + Área Jurídica + Dir. Médica</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- CRONOGRAMA -->
+<section id="cronograma">
+  <p class="section-label">03 · Tiempos</p>
+  <h2 class="section-title">Cronograma de <span>ejecución</span></h2>
+  <div class="divider"></div>
+  <p class="section-lead">El proyecto se desarrolla en 12 meses con una inversión total de $35.500.000 COP distribuida en cuatro fases y actividades de seguimiento transversal.</p>
+
+  <div class="crono-wrap fade-in-up">
+    <table>
+      <thead>
+        <tr>
+          <th>Actividad</th>
+          <th>M1</th><th>M2</th><th>M3</th><th>M4</th><th>M5</th><th>M6</th>
+          <th>M7</th><th>M8</th><th>M9</th><th>M10</th><th>M11</th><th>M12</th>
+          <th>Costo COP</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="phase-header"><td colspan="14">FASE 1 · DIAGNÓSTICO Y DISEÑO</td></tr>
+        <tr>
+          <td>A1.1 Mapeo proceso actual AS-IS</td>
+          <td class="cell-active"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          <td>$1.500.000</td>
+        </tr>
+        <tr>
+          <td>A1.2 Rediseño proceso TO-BE</td>
+          <td class="cell-active"></td><td class="cell-active"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          <td>$2.000.000</td>
+        </tr>
+        <tr>
+          <td>A1.3 Configuración técnica HCE</td>
+          <td></td><td class="cell-active"></td><td class="cell-active"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          <td>$8.000.000</td>
+        </tr>
+        <tr>
+          <td>A1.4 Diseño programa capacitación</td>
+          <td></td><td></td><td class="cell-active"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          <td>$1.500.000</td>
+        </tr>
+        <tr class="phase-header"><td colspan="14">FASE 2 · IMPLEMENTACIÓN</td></tr>
+        <tr>
+          <td>A2.1 Capacitación personal admisiones</td>
+          <td></td><td></td><td></td><td class="cell-active"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          <td>$5.500.000</td>
+        </tr>
+        <tr>
+          <td>A2.2 Implementación nuevo proceso</td>
+          <td></td><td></td><td></td><td class="cell-active"></td><td class="cell-active"></td><td class="cell-active"></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          <td>$3.000.000</td>
+        </tr>
+        <tr>
+          <td>A2.3 Auditoría concurrente (inicio)</td>
+          <td></td><td></td><td></td><td></td><td class="cell-active"></td><td class="cell-active"></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          <td>$2.000.000</td>
+        </tr>
+        <tr class="phase-header"><td colspan="14">FASE 3 · MEDICIÓN Y AJUSTE</td></tr>
+        <tr>
+          <td>A3.1 Ajustes y brechas residuales</td>
+          <td></td><td></td><td></td><td></td><td></td><td></td><td class="cell-active"></td><td class="cell-active"></td><td class="cell-active"></td><td></td><td></td><td></td>
+          <td>$1.500.000</td>
+        </tr>
+        <tr class="phase-header"><td colspan="14">FASE 4 · ESTANDARIZACIÓN Y CIERRE</td></tr>
+        <tr>
+          <td>A4.1 Protocolo institucional formal</td>
+          <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="cell-active"></td><td class="cell-active"></td><td></td>
+          <td>$3.000.000</td>
+        </tr>
+        <tr>
+          <td>A4.2 Informe final y plan replicación</td>
+          <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="cell-active"></td><td class="cell-active"></td>
+          <td>$2.000.000</td>
+        </tr>
+        <tr class="phase-header"><td colspan="14">TRANSVERSALES</td></tr>
+        <tr>
+          <td>T1 Seguimiento semanal del proyecto</td>
+          <td class="cell-active"></td><td class="cell-active"></td><td class="cell-active"></td><td class="cell-active"></td><td class="cell-active"></td><td class="cell-active"></td><td class="cell-active"></td><td class="cell-active"></td><td class="cell-active"></td><td class="cell-active"></td><td class="cell-active"></td><td class="cell-active"></td>
+          <td>$1.500.000</td>
+        </tr>
+        <tr>
+          <td>T2 Auditoría concurrente (permanente)</td>
+          <td></td><td></td><td></td><td></td><td></td><td class="cell-active"></td><td class="cell-active"></td><td class="cell-active"></td><td class="cell-active"></td><td class="cell-active"></td><td class="cell-active"></td><td class="cell-active"></td>
+          <td>$4.000.000</td>
+        </tr>
+        <tr style="background: rgba(201,168,76,0.08);">
+          <td style="font-weight:700; color: var(--navy);">TOTAL PROYECTO</td>
+          <td colspan="12"></td>
+          <td style="font-weight:700; color: var(--teal); font-size:0.9rem;">$35.500.000</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- INDICADORES -->
+<section id="indicadores" style="background: var(--mist); max-width:100%; padding: 5rem 2rem;">
+<div style="max-width:1100px; margin: 0 auto;">
+  <p class="section-label">04 · Indicadores de gestión</p>
+  <h2 class="section-title">Metas de <span>desempeño</span></h2>
+  <div class="divider"></div>
+  <p class="section-lead">Los indicadores permiten medir el avance del proyecto de forma objetiva, con línea base establecida mediante el diagnóstico Six Sigma y metas a 6 y 12 meses.</p>
+
+  <div class="indicator-table-wrap fade-in-up">
+    <table class="indicator-table">
+      <thead>
+        <tr>
+          <th>Indicador</th>
+          <th>Cálculo</th>
+          <th>Línea base</th>
+          <th>Meta 6 meses</th>
+          <th>Meta 12 meses</th>
+          <th>Frecuencia</th>
+          <th>Responsable</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>% Admisiones con aviso de privacidad</td>
+          <td style="font-size:0.78rem; color:var(--text-muted)">(Con aviso / Total) × 100</td>
+          <td><span class="badge badge-red">66%</span></td>
+          <td><span class="badge badge-amber">≥ 90%</span></td>
+          <td><span class="badge badge-green">100%</span></td>
+          <td>Mensual</td>
+          <td>Coord. Admisiones</td>
+        </tr>
+        <tr>
+          <td>% Admisiones con autorización datos sensibles</td>
+          <td style="font-size:0.78rem; color:var(--text-muted)">(Con autorización / Total) × 100</td>
+          <td><span class="badge badge-red">62%</span></td>
+          <td><span class="badge badge-amber">≥ 90%</span></td>
+          <td><span class="badge badge-green">100%</span></td>
+          <td>Mensual</td>
+          <td>Coord. Admisiones</td>
+        </tr>
+        <tr>
+          <td>DPMO – Aviso de privacidad</td>
+          <td style="font-size:0.78rem; color:var(--text-muted)">(Defectos / Total) × 1.000.000</td>
+          <td><span class="badge badge-red">340.000</span></td>
+          <td><span class="badge badge-amber">≤ 100.000</span></td>
+          <td><span class="badge badge-green">≤ 6.210</span></td>
+          <td>Mensual</td>
+          <td>Analista SISPRO</td>
+        </tr>
+        <tr>
+          <td>DPMO – Autorización datos sensibles</td>
+          <td style="font-size:0.78rem; color:var(--text-muted)">(Defectos / Total) × 1.000.000</td>
+          <td><span class="badge badge-red">380.000</span></td>
+          <td><span class="badge badge-amber">≤ 100.000</span></td>
+          <td><span class="badge badge-green">≤ 6.210</span></td>
+          <td>Mensual</td>
+          <td>Analista SISPRO</td>
+        </tr>
+        <tr>
+          <td>Nivel sigma del proceso de admisión</td>
+          <td style="font-size:0.78rem; color:var(--text-muted)">Calculado a partir de DPMO ponderado</td>
+          <td><span class="badge badge-red">Nivel 2σ</span></td>
+          <td><span class="badge badge-amber">Nivel 3σ</span></td>
+          <td><span class="badge badge-green">Nivel 4σ+</span></td>
+          <td>Trimestral</td>
+          <td>Coord. Calidad</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</section>
+
+<!-- CONCLUSIONES -->
+<div class="conclusion-band" id="conclusiones">
+  <div class="conclusion-inner">
+    <p class="section-label">05 · Conclusiones</p>
+    <h2 class="section-title">Un proyecto de <span>gestión del riesgo</span></h2>
+    <div class="divider" style="margin:0 auto 2rem;"></div>
+    <p class="conclusion-text">
+      El diagnóstico Six Sigma reveló que el proceso de admisiones de la ESE Hospital Francisco Luis Valderrama opera en nivel 2 sigma, con tasas de defecto entre 280.000 y 640.000 DPMO, configurando infracciones directas a la Ley 1581 de 2012. El Proyecto Piloto responde con una propuesta estructural, medible y normativamente fundamentada que no solo corrige los incumplimientos actuales, sino que construye una cultura institucional de privacidad con efectos multiplicadores hacia toda la organización. Su implementación exitosa convertirá la gestión de datos en un atributo diferencial de la institución.
+    </p>
+    <div class="cost-highlight">
+      <div class="cost-item">
+        <span class="cost-amount">$35.5M</span>
+        <span class="cost-desc">Inversión del piloto (COP)</span>
+      </div>
+      <div class="cost-vs">vs</div>
+      <div class="cost-item">
+        <span class="cost-amount">$2.500M</span>
+        <span class="cost-desc">Sanción máxima SIC (COP)</span>
+      </div>
+      <div class="cost-vs">=</div>
+      <div class="cost-item">
+        <span class="cost-amount">×64</span>
+        <span class="cost-desc">Ratio de exposición al riesgo</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REFERENCIAS -->
+<section id="referencias">
+  <p class="section-label">06 · Referencias bibliográficas</p>
+  <h2 class="section-title">Marco de <span>referencia</span></h2>
+  <div class="divider"></div>
+  <ul class="ref-list fade-in-up">
+    <li>Antony, J., Snee, R., &amp; Hoerl, R. (2017). Lean Six Sigma: yesterday, today and tomorrow. <em>International Journal of Quality &amp; Reliability Management</em>, 34(7), 1073–1093. https://doi.org/10.1108/IJQRM-03-2016-0035</li>
+    <li>Congreso de la República de Colombia. (2009). <em>Ley 1273 de 2009</em>. Por medio de la cual se modifica el Código Penal y se crea un nuevo bien jurídico tutelado denominado "de la protección de la información y de los datos". https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=34492</li>
+    <li>Congreso de la República de Colombia. (2012). <em>Ley 1581 de 2012</em>. Por la cual se dictan disposiciones generales para la protección de datos personales. https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981</li>
+    <li>International Organization for Standardization. (2022). <em>ISO/IEC 27001:2022. Information security, cybersecurity and privacy protection — Information security management systems — Requirements</em>. ISO. https://www.iso.org/standard/27001</li>
+    <li>Ministerio de Salud y Protección Social. (2000). <em>Resolución 3374 de 2000</em>. Por la cual se reglamentan los datos básicos que deben reportar los prestadores de servicios de salud sobre los servicios prestados. https://minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/DIJ/Resoluci%C3%B3n_3374_de_2000.pdf</li>
+    <li>Granger, C., Ramos, J., Melo, L., &amp; Silva, G. Banco de la República (2023). <em>Financiamiento del Sistema de Salud en Colombia: Fuentes y usos</em>. https://repositorio.banrep.gov.co/server/api/core/bitstreams/1b2e76dc-e3e7-4ef7-bc31-516ad2027d2b/cont</li>
+    <li>Puertas, E.B., Sotelo, J.M., &amp; Ramos, G. (2020). Liderazgo y gestión estratégica en sistemas de salud basados en atención primaria de salud. <em>Rev Panam Salud Publica</em>, 44:e124. https://doi.org/10.26633/RPSP.2020.124</li>
+  </ul>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>PRÁCTICA PROFESIONAL III · CÓDIGO 151028 · UNIVERSIDAD NACIONAL ABIERTA Y A DISTANCIA – UNAD</p>
+  <p>ESCUELA DE CIENCIAS DE LA SALUD – ECISA · ADMINISTRACIÓN EN SALUD</p>
+  <p>JHOIMAR ANDRÉS MUÑOZ LEZCANO · TUTOR: DIANA YALENYS MORENO MOSQUERA · ABRIL 2026</p>
+</footer>
+
+<script>
+  // Intersection Observer for scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in-up, .tl-item').forEach(el => observer.observe(el));
+
+  // Stagger timeline items
+  document.querySelectorAll('.tl-item').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.12}s`;
+  });
+</script>
+</body>
+</html>
